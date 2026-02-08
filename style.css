@@ -1,0 +1,341 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    color: #e4e4e4;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Phases */
+.phase {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.phase.active {
+    display: block;
+    flex: 1;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #e94560, #f39c12);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #a4a4a4;
+}
+
+/* Input Section */
+.input-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-section label {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.input-section input {
+    width: 100%;
+    padding: 18px 20px;
+    font-size: 1.1rem;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    font-family: inherit;
+    margin-bottom: 25px;
+    transition: border-color 0.3s;
+}
+
+.input-section input:focus {
+    outline: none;
+    border-color: #e94560;
+}
+
+.input-section input::placeholder {
+    color: #666;
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #e94560, #f39c12);
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(233, 69, 96, 0.3);
+}
+
+/* Loading */
+.loading-container {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #e94560;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 30px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.loading-subtext {
+    color: #888;
+    font-style: italic;
+}
+
+/* Evidence */
+.evidence-container {
+    background: rgba(233, 69, 96, 0.1);
+    border: 2px solid rgba(233, 69, 96, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+}
+
+.evidence-container h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #e94560;
+}
+
+.role-display {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: #ccc;
+}
+
+.role-display span {
+    color: #fff;
+    font-weight: 600;
+}
+
+.evidence-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.evidence-list li {
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 4px solid #e94560;
+    animation: slideIn 0.4s ease forwards;
+    opacity: 0;
+}
+
+.evidence-list li:nth-child(1) { animation-delay: 0.1s; }
+.evidence-list li:nth-child(2) { animation-delay: 0.2s; }
+.evidence-list li:nth-child(3) { animation-delay: 0.3s; }
+.evidence-list li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.verdict {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.verdict p {
+    font-size: 1.2rem;
+}
+
+.fraud-label {
+    color: #e94560;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+/* Truth */
+.truth-container {
+    background: rgba(46, 204, 113, 0.1);
+    border: 2px solid rgba(46, 204, 113, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+}
+
+.truth-container h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #2ecc71;
+}
+
+.truth-headline {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.truth-content p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.famous-imposters {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.famous-imposters h3 {
+    color: #2ecc71;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.famous-imposters ul {
+    list-style: none;
+}
+
+.famous-imposters li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+}
+
+.famous-imposters li:last-child {
+    border-bottom: none;
+}
+
+.affirmation {
+    background: linear-gradient(90deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.affirmation p {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #fff;
+    margin: 0;
+}
+
+.share-section {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.share-section p {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: #888;
+}
+
+.share-btn {
+    width: auto;
+    padding: 12px 30px;
+    font-size: 1rem;
+}
+
+.share-btn.twitter {
+    background: linear-gradient(90deg, #1da1f2, #0d8bd9);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #888;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #e94560;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .input-section, .evidence-container, .truth-container {
+        padding: 25px;
+    }
+    
+    .truth-headline {
+        font-size: 1.4rem;
+    }
+}

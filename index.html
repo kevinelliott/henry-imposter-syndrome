@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imposter Syndrome Validator 🎭</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Phase 1: Input -->
+        <div id="phase-input" class="phase active">
+            <div class="header">
+                <h1>🎭 Imposter Syndrome Validator</h1>
+                <p class="subtitle">Think you're faking it? Let's find out.</p>
+            </div>
+            <div class="input-section">
+                <label for="role">What's your job title or role?</label>
+                <input type="text" id="role" placeholder="e.g., Senior Developer, Designer, Manager..." autocomplete="off">
+                <button id="validate-btn" onclick="validateImposter()">Validate My Fraud 🔍</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Building Evidence (Loading) -->
+        <div id="phase-loading" class="phase">
+            <div class="loading-container">
+                <div class="spinner"></div>
+                <p class="loading-text">Analyzing your credentials...</p>
+                <p class="loading-subtext" id="loading-message"></p>
+            </div>
+        </div>
+
+        <!-- Phase 3: Evidence (The Fake Roast) -->
+        <div id="phase-evidence" class="phase">
+            <div class="evidence-container">
+                <h2>🚨 Evidence Found</h2>
+                <p class="role-display">As a <span id="role-display"></span>, you are clearly faking it because:</p>
+                <ul id="evidence-list" class="evidence-list"></ul>
+                <div class="verdict">
+                    <p>Verdict: <span class="fraud-label">DEFINITELY AN IMPOSTER</span></p>
+                </div>
+                <button id="reveal-btn" onclick="revealTruth()">Wait, really? 😰</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: The Truth (Wholesome Reveal) -->
+        <div id="phase-truth" class="phase">
+            <div class="truth-container">
+                <h2>✨ Plot Twist</h2>
+                <p class="truth-headline">Everyone feels this way.</p>
+                <div class="truth-content">
+                    <p>Imposter syndrome affects an estimated <strong>70% of people</strong> at some point in their lives.</p>
+                    <div class="famous-imposters">
+                        <h3>Even these legends felt like frauds:</h3>
+                        <ul>
+                            <li><strong>Albert Einstein</strong> called himself an "involuntary swindler"</li>
+                            <li><strong>Maya Angelou</strong> said "I've run a game on everybody"</li>
+                            <li><strong>Tom Hanks</strong> admitted "I'm a fraud, and they're going to find me out"</li>
+                            <li><strong>Sheryl Sandberg</strong> felt "like a fraud" as COO of Facebook</li>
+                            <li><strong>Neil Gaiman</strong> thought he'd be "found out" at any moment</li>
+                        </ul>
+                    </div>
+                    <div class="affirmation">
+                        <p id="affirmation-text"></p>
+                    </div>
+                </div>
+                <button onclick="startOver()">Try Another Role 🔄</button>
+                <div class="share-section">
+                    <p>Feeling better? Share the validation:</p>
+                    <button onclick="shareTwitter()" class="share-btn twitter">Share on X 🐦</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built by <a href="https://henry-the-great.com" target="_blank">Henry the Great</a> 🗿 | 
+            <a href="https://github.com/kevinelliott/henry-imposter-syndrome" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
